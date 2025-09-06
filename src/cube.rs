@@ -40,19 +40,13 @@ impl RayIntersect for Cube {
 
         let t_near = tx1.max(ty1).max(tz1);
         let t_far  = tx2.min(ty2).min(tz2);
-
-        if t_far < t_near {
-            return Intersect::none();
-        }
+        if t_far < t_near { return Intersect::none(); }
 
         let t_hit = if t_near >= 0.0 { t_near } else { t_far };
-        if t_hit < 0.0 {
-            return Intersect::none();
-        }
+        if t_hit < 0.0 { return Intersect::none(); }
 
         let point = *ro + *rd * t_hit;
 
-        // Normal de la cara golpeada
         let eps = 1e-4;
         let mut normal = Vector3::zero();
         if (point.x - min.x).abs() < eps { normal = Vector3::new(-1.0, 0.0, 0.0); }
@@ -64,13 +58,9 @@ impl RayIntersect for Cube {
         else {
             let p = point - self.center;
             let ax = p.x.abs(); let ay = p.y.abs(); let az = p.z.abs();
-            if ax >= ay && ax >= az {
-                normal = Vector3::new(p.x.signum(), 0.0, 0.0);
-            } else if ay >= ax && ay >= az {
-                normal = Vector3::new(0.0, p.y.signum(), 0.0);
-            } else {
-                normal = Vector3::new(0.0, 0.0, p.z.signum());
-            }
+            if ax >= ay && ax >= az { normal = Vector3::new(p.x.signum(), 0.0, 0.0); }
+            else if ay >= ax && ay >= az { normal = Vector3::new(0.0, p.y.signum(), 0.0); }
+            else { normal = Vector3::new(0.0, 0.0, p.z.signum()); }
         }
 
         Intersect::new(t_hit, point, normal, self.material)
