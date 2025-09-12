@@ -22,6 +22,6 @@ impl RayIntersect for Plane {
         let p = *ro + *rd * t;
         // Asegura normal saliendo del plano (no imprescindible para difuso)
         let nn = if n.dot(*rd) > 0.0 { -n } else { n };
-        Intersect::new(t, p, nn, self.material)
+        Intersect::new(t, p, nn, self.material.clone(), None)
     }
 }
